@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tentang Kami – OSIS SMAKSS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root { --primary: #003087; --accent: #FFD700; --dark: #0a0a1a; }
+    * { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: #f8f9fc; }
+
+    .navbar { background: var(--primary) !important; }
+    .navbar-brand { font-weight: 800; color: var(--accent) !important; font-size: 1.2rem; letter-spacing: 1px; }
+    .navbar-nav .nav-link { color: #fff !important; font-weight: 600; margin: 0 4px; transition: color 0.2s; }
+    .navbar-nav .nav-link:hover { color: var(--accent) !important; }
+    .navbar-toggler { border-color: rgba(255,255,255,0.4); }
+    .navbar-toggler-icon { filter: invert(1); }
+
+    .page-hero {
+      background: linear-gradient(135deg, var(--primary) 60%, #001f5a 100%);
+      color: #fff;
+      padding: 90px 0 50px;
+      margin-top: 56px;
+    }
+    .page-hero h1 { font-size: 2.5rem; font-weight: 800; }
+    .page-hero p { font-size: 1rem; opacity: 0.85; }
+
+    .section-label {
+      display: inline-block; background: var(--accent); color: var(--dark);
+      font-weight: 700; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+      padding: 4px 14px; border-radius: 50px; margin-bottom: 10px;
+    }
+    .section-title { font-size: 2rem; font-weight: 800; color: var(--dark); }
+
+    /* SEJARAH TIMELINE */
+    .timeline { position: relative; padding-left: 40px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 14px; top: 0; bottom: 0;
+      width: 2px; background: #e0e6f0;
+    }
+    .timeline-item { position: relative; margin-bottom: 32px; }
+    .timeline-dot {
+      position: absolute; left: -33px; top: 4px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--primary); border: 3px solid var(--accent);
+    }
+    .timeline-item h6 { font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .timeline-item p { font-size: 0.9rem; color: #555; margin: 0; line-height: 1.7; }
+
+    /* VISI MISI */
+    .visi-card {
+      background: var(--primary); color: #fff;
+      border-radius: 16px; padding: 36px;
+    }
+    .visi-card h4 { font-weight: 800; color: var(--accent); margin-bottom: 12px; }
+    .misi-card {
+      background: #fff; border: 2px solid #e8ecf5;
+      border-radius: 16px; padding: 36px;
+    }
+    .misi-card h4 { font-weight: 800; color: var(--primary); margin-bottom: 16px; }
+    .misi-list { list-style: none; padding: 0; margin: 0; }
+    .misi-list li {
+      padding: 8px 0 8px 28px; position: relative;
+      font-size: 0.92rem; color: #444; border-bottom: 1px solid #f0f2f8;
+    }
+    .misi-list li:last-child { border-bottom: none; }
+    .misi-list li::before {
+      content: ''; position: absolute; left: 0; top: 14px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--primary);
+    }
+
+    /* STRUKTUR ORG */
+    .org-box {
+      background: #fff; border-radius: 14px;
+      box-shadow: 0 2px 16px rgba(0,48,135,0.08);
+      padding: 20px 16px; text-align: center;
+      transition: transform 0.2s;
+    }
+    .org-box:hover { transform: translateY(-4px); }
+    .org-box .avatar {
+      width: 70px; height: 70px; border-radius: 50%;
+      background: #eef2ff; margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; border: 3px solid var(--accent);
+    }
+    .org-box .jabatan {
+      font-size: 0.7rem; font-weight: 700; color: var(--primary);
+      text-transform: uppercase; letter-spacing: 1px;
+      background: #eef2ff; padding: 3px 10px;
+      border-radius: 50px; display: inline-block; margin-bottom: 6px;
+    }
+    .org-box .nama { font-weight: 700; color: var(--dark); font-size: 0.92rem; }
+    .org-box .kelas { font-size: 0.78rem; color: #888; }
+
+    .connector { text-align: center; color: #ccc; font-size: 1.5rem; line-height: 1; margin: 4px 0; }
+
+    footer { background: var(--primary); color: #fff; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer .footer-brand { font-weight: 800; font-size: 1.1rem; color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">&#9733; OSIS SMAKSTA</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link active" href="about.html">Tentang Kami</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Kontak & Daftar</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="container">
+      <nav aria-label="breadcrumb" style="--bs-breadcrumb-divider: '›';">
+        <ol class="breadcrumb mb-3" style="font-size:0.85rem; opacity:0.7;">
+          <li class="breadcrumb-item"><a href="index.html" style="color:#fff; text-decoration:none;">Beranda</a></li>
+          <li class="breadcrumb-item active text-white">Tentang Kami</li>
+        </ol>
+      </nav>
+      <h1>Tentang OSIS SMAKSTA</h1>
+      <p class="mb-0">Mengenal lebih dekat organisasi siswa yang kami banggakan.</p>
+    </div>
+  </div>
+
+  <!-- SEJARAH SINGKAT -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row gy-4 align-items-start">
+        <div class="col-12 col-md-5">
+          <span class="section-label">Sejarah</span>
+          <h2 class="section-title mb-3">Perjalanan OSIS</h2>
+          <p class="text-muted" style="font-size:0.95rem; line-height:1.8;">
+            OSIS SMA Katolik Santo Stanislaus Surabaya berdiri sejak sekolah ini didirikan, sebagai
+            organisasi resmi yang menjadi jembatan antara siswa dan pihak sekolah. Selama bertahun-tahun,
+            OSIS terus berkembang dalam kiprah dan program kerjanya.
+          </p>
+        </div>
+        <div class="col-12 col-md-7">
+          <div class="timeline ms-md-4">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <h6>Pendirian OSIS</h6>
+              <p>OSIS pertama kali dibentuk seiring berdirinya SMA Katolik Santo Stanislaus, menjadi wadah resmi kegiatan siswa.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <h6>Pengembangan Program</h6>
+              <p>OSIS mulai mengembangkan program unggulan di bidang akademik, seni, olahraga, dan kepedulian sosial.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <h6>Era Digital</h6>
+              <p>OSIS mengadopsi teknologi informasi dalam operasionalnya dan mulai hadir secara aktif di media sosial.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <h6>Periode 2024/2025</h6>
+              <p>Pengurus baru terpilih dan berkomitmen membawa OSIS lebih progresif, inklusif, dan berdampak nyata.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISI & MISI -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="section-label">Arah Kami</span>
+        <h2 class="section-title">Visi &amp; Misi</h2>
+      </div>
+      <div class="row g-4 align-items-stretch">
+        <div class="col-12 col-md-5">
+          <div class="visi-card h-100">
+            <h4>Visi</h4>
+            <p style="font-size:1.05rem; line-height:1.8; opacity:0.92;">
+              Mewujudkan OSIS SMA Katolik Santo Stanislaus sebagai organisasi siswa yang
+              <strong>aktif, kreatif, dan berprestasi</strong>, berlandaskan nilai-nilai keimanan,
+              kebersamaan, dan semangat pelayanan.
+            </p>
+          </div>
+        </div>
+        <div class="col-12 col-md-7">
+          <div class="misi-card h-100">
+            <h4>Misi</h4>
+            <ul class="misi-list">
+              <li>Meningkatkan prestasi akademik dan non-akademik seluruh siswa.</li>
+              <li>Menyelenggarakan kegiatan yang kreatif, inovatif, dan bermanfaat.</li>
+              <li>Membangun budaya sekolah yang positif, inklusif, dan kondusif.</li>
+              <li>Menjalin hubungan harmonis antara siswa, guru, dan masyarakat.</li>
+              <li>Mengembangkan karakter kepemimpinan yang bertanggung jawab.</li>
+              <li>Mendorong keterlibatan siswa dalam kegiatan sosial dan lingkungan.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUKTUR ORGANISASI -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-label">Kepengurusan</span>
+        <h2 class="section-title">Struktur Organisasi 2024/2025</h2>
+      </div>
+
+      <!-- Pembina -->
+      <div class="row justify-content-center mb-2">
+        <div class="col-10 col-sm-6 col-md-3">
+          <div class="org-box">
+            <div class="avatar">&#128104;&#8205;&#127979;</div>
+            <div class="jabatan">Pembina OSIS</div>
+            <div class="nama">Bu Iriani</div>
+            <div class="kelas">Guru Pendamping</div>
+          </div>
+        </div>
+      </div>
+      <div class="connector">&#9660;</div>
+
+      <!-- Ketua & Wakil -->
+      <div class="row justify-content-center g-3 mb-2">
+        <div class="col-10 col-sm-6 col-md-3">
+          <div class="org-box">
+            <div class="avatar">&#128081;</div>
+            <div class="jabatan">Ketua OSIS</div>
+            <div class="nama">Odre evo</div>
+            <div class="kelas">Kelas XII3</div>
+          </div>
+        </div>
+        <div class="col-10 col-sm-6 col-md-3">
+          <div class="org-box">
+            <div class="avatar">&#128081;</div>
+            <div class="jabatan">Wakil Ketua</div>
+            <div class="nama">Lugey</div>
+            <div class="kelas">Kelas XII3</div>
+          </div>
+        </div>
+      </div>
+      <div class="connector">&#9660;</div>
+
+      <!-- Sekretaris & Bendahara -->
+      <div class="row justify-content-center g-3 mb-2">
+        <div class="col-10 col-sm-6 col-md-3">
+          <div class="org-box">
+            <div class="avatar">&#128203;</div>
+            <div class="jabatan">Sekretaris I</div>
+            <div class="nama">Eleonora adittia</div>
+            <div class="kelas">Kelas X</div>
+          </div>
+        </div>
+        <div class="col-10 col-sm-6 col-md-3">
+          <div class="org-box">
+            <div class="avatar">&#128203;</div>
+            <div class="jabatan">Sekretaris II</div>
+            <div class="nama">Anya</div>
+            <div class="kelas">Kelas X</div>
+          </div>
+        </div>
+        <div class="col-10 col-sm-6 col-md-3">
+          <div class="org-box">
+            <div class="avatar">&#128180;</div>
+            <div class="jabatan">Bendahara</div>
+            <div class="nama">Eko</div>
+            <div class="kelas">Kelas XI</div>
+          </div>
+        </div>
+      </div>
+      <div class="connector">&#9660;</div>
+
+      <!-- Koordinator Divisi -->
+      <div class="row justify-content-center g-3">
+        <div class="col-6 col-md-2">
+          <div class="org-box">
+            <div class="avatar" style="width:50px;height:50px;font-size:1.2rem;">&#127891;</div>
+            <div class="jabatan" style="font-size:0.62rem;">Koordinator</div>
+            <div class="nama" style="font-size:0.82rem;">Bambang</div>
+            <div class="kelas">Divisi Pendidikan</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="org-box">
+            <div class="avatar" style="width:50px;height:50px;font-size:1.2rem;">&#127939;</div>
+            <div class="jabatan" style="font-size:0.62rem;">Koordinator</div>
+            <div class="nama" style="font-size:0.82rem;">Delmon</div>
+            <div class="kelas">Divisi Olahraga</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="org-box">
+            <div class="avatar" style="width:50px;height:50px;font-size:1.2rem;">&#127914;</div>
+            <div class="jabatan" style="font-size:0.62rem;">Koordinator</div>
+            <div class="nama" style="font-size:0.82rem;">Wijiologi</div>
+            <div class="kelas">Divisi Seni</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="org-box">
+            <div class="avatar" style="width:50px;height:50px;font-size:1.2rem;">&#129309;</div>
+            <div class="jabatan" style="font-size:0.62rem;">Koordinator</div>
+            <div class="nama" style="font-size:0.82rem;">Fred</div>
+            <div class="kelas">Divisi Sosial</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="org-box">
+            <div class="avatar" style="width:50px;height:50px;font-size:1.2rem;">&#128241;</div>
+            <div class="jabatan" style="font-size:0.62rem;">Koordinator</div>
+            <div class="nama" style="font-size:0.82rem;">Yosua</div>
+            <div class="kelas">Divisi Teknologi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4 mt-2">
+    <div class="container">
+      <div class="row gy-3">
+        <div class="col-12 col-md-5">
+          <div class="footer-brand mb-2">&#9733; OSIS SMAKSTA</div>
+          <p class="small mb-0" style="color: rgba(255,255,255,0.7);">
+            Organisasi Siswa Intra Sekolah<br>
+            SMA Katolik Santo Stanislaus Surabaya<br>
+            Jl. Residen Sudirman No.1, Surabaya
+          </p>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="fw-bold mb-2" style="color: var(--accent);">Navigasi</div>
+          <ul class="list-unstyled small" style="color: rgba(255,255,255,0.75);">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="about.html">Tentang Kami</a></li>
+            <li><a href="contact.html">Kontak & Daftar</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="fw-bold mb-2" style="color: var(--accent);">Kontak</div>
+          <div class="small" style="color: rgba(255,255,255,0.75);">
+            osissmaksta.id<br>
+            (911) 123-4567
+          </div>
+        </div>
+      </div>
+      <hr style="border-color: rgba(255,255,255,0.15); margin: 16px 0 12px;"/>
+      <div class="text-center small" style="color: rgba(255,255,255,0.5);">
+        &copy; 2024 OSIS SMA Katolik Santo Stanislaus Surabaya. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
